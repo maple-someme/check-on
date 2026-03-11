@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>通信部門 登録前チェックリスト</title>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="登録前チェック">
+
+<link rel="apple-touch-icon" href="https://f6c72d2f7c3294e7.jp.asazure.com/api/v1/s/f6c72d2f7c3294e7/IQDAjl1nzDF1TaPjlUzYm3pWAajyUuPawIZmJZF1EXcsvL8">
+
+<style>
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+background:#f2f2f7;
+margin:0;
+padding:20px;
+display:flex;
+justify-content:center;
+}
+
+.app-container{
+background:white;
+width:100%;
+max-width:600px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+padding:24px;
+}
+
+h1{
+color:#1e90ff;
+text-align:center;
+margin-top:0;
+font-size:22px;
+}
+
+.timer{
+text-align:center;
+font-weight:bold;
+font-size:18px;
+color:#444;
+margin-bottom:10px;
+}
+
+.desc1{
+color:#696969;
+text-align:center;
+font-size:15px;
+margin-bottom:5px;
+}
+
+.desc2{
+color:#a9a9a9;
+text-align:center;
+font-size:12px;
+margin-bottom:20px;
+}
+
+.colored-text{
+color:#ffa500;
+font-weight:bold;
+}
+
+.section-title{
+font-weight:bold;
+margin-top:20px;
+margin-bottom:10px;
+color:#555;
+border-bottom:2px solid #f0f0f0;
+padding-bottom:5px;
+}
+
+.checklist{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.check-item{
+display:flex;
+align-items:center;
+padding:16px;
+background:#f8f9fa;
+border-radius:8px;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.check-item.completed{
+background:white;
+color:#a0a0a0;
+border:1px dashed #d0d0d0;
+}
+
+.optional-item{
+color:#ffa500;
+}
+
+.check-item input{
+transform:scale(1.7);
+margin-right:18px;
+}
+
+#dynamic-msg{
+font-weight:bold;
+text-align:center;
+margin-top:20px;
+font-size:16px;
+}
+
+.progress-section{
+background:#f8f9fa;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+}
+
+.progress-text{
+font-weight:bold;
+color:#1e90ff;
+margin-bottom:6px;
+}
+
+.progress-bar-bg{
+width:100%;
+background:#e0e0e0;
+border-radius:8px;
+height:12px;
+}
+
+.progress-bar-fill{
+height:100%;
+background:#1e90ff;
+width:0%;
+transition:width 0.3s;
+}
+
+.reset-area{
+margin-top:25px;
+text-align:center;
+}
+
+.reset-btn{
+width:100%;
+background:#b22222;
+color:white;
+border:none;
+padding:18px;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+font-size:11px;
+color:#b0b0b0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+<div class="timer">
+接客時間: <span id="timer">00:00</span>
+</div>
+
+<h1>通信部門 登録前チェックリスト</h1>
+
+<p class="desc1">
+ご提案したこと、お伝えしたことにチェックを入れてください
+</p>
+
+<p class="desc2">
+（<span class="colored-text">色のついた文字</span>は必須項目ではないので進捗に反映されません）
+</p>
+
+<div class="section-title">必須項目</div>
+
+<div class="checklist">
+
+<label class="check-item"><input type="checkbox" class="required" value="v1">キャッシュカード/クレジットカード</label>
+<label class="check-item"><input type="checkbox" class="required" value="v2">身分証明書</label>
+<label class="check-item"><input type="checkbox" class="required" value="v3">メール持ち運びの有無</label>
+<label class="check-item"><input type="checkbox" class="required" value="v4">頭金の説明</label>
+<label class="check-item"><input type="checkbox" class="required" value="v5">事務手数料の説明</label>
+<label class="check-item"><input type="checkbox" class="required" value="v6">データ移行のご提案</label>
+<label class="check-item"><input type="checkbox" class="required" value="v7">ノジマ補償のご提案</label>
+<label class="check-item"><input type="checkbox" class="required" value="v8">同意書登録</label>
+
+</div>
+
+<div class="section-title">オプション</div>
+
+<div class="checklist">
+
+<label class="check-item optional-item">
+<input type="checkbox" value="v9">ノートンのご提案
+</label>
+
+</div>
+
+<div id="dynamic-msg"></div>
+
+<div class="progress-section">
+
+<div class="progress-text">
+進捗: <span id="progress-percent">0</span>%
+</div>
+
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progress-fill"></div>
+</div>
+
+</div>
+
+<div class="reset-area">
+
+<p>使い終わったらリセットボタンを押してください</p>
+
+<button class="reset-btn" onclick="resetChecks()">一括リセット</button>
+
+</div>
+
+<div class="footer">
+西台店 染谷紅葉 作成
+</div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+const requiredBoxes=document.querySelectorAll('.required');
+const allBoxes=document.querySelectorAll('.check-item input');
+const msg=document.getElementById('dynamic-msg');
+const percentText=document.getElementById('progress-percent');
+const bar=document.getElementById('progress-fill');
+
+let sec=0;
+let lastTime=Date.now();
+
+function update(){
+
+let total=requiredBoxes.length;
+let checked=document.querySelectorAll('.required:checked').length;
+let percent=Math.round((checked/total)*100);
+
+percentText.textContent=percent;
+bar.style.width=percent+"%";
+
+if(checked===total){
+
+msg.textContent="全てチェック済です。お疲れ様でした。";
+msg.style.color="#4682b4";
+
+}else if(checked>0){
+
+msg.textContent="チェック漏れがあります。大丈夫ですか？";
+msg.style.color="#b22222";
+
+}else{
+
+msg.textContent="";
+}
+
+}
+
+allBoxes.forEach(box=>{
+
+const saved=localStorage.getItem(box.value);
+
+if(saved==="true"){
+
+box.checked=true;
+box.parentElement.classList.add("completed");
+
+}
+
+box.addEventListener("change",function(){
+
+localStorage.setItem(this.value,this.checked);
+
+if(this.checked){
+this.parentElement.classList.add("completed");
+}else{
+this.parentElement.classList.remove("completed");
+}
+
+update();
+
+});
+
+});
+
+window.resetChecks=function(){
+
+if(confirm("お疲れ様でした。すべてリセットして次の接客の準備をしますか？")){
+
+allBoxes.forEach(box=>{
+
+box.checked=false;
+box.parentElement.classList.remove("completed");
+localStorage.removeItem(box.value);
+
+});
+
+sec=0;
+lastTime=Date.now();
+document.getElementById("timer").textContent="00:00";
+
+update();
+
+}
+
+}
+
+function runTimer(){
+
+let now=Date.now();
+
+if(now-lastTime>=1000){
+
+sec++;
+lastTime=now;
+
+let m=Math.floor(sec/60);
+let s=sec%60;
+
+document.getElementById("timer").textContent=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+}
+
+requestAnimationFrame(runTimer);
+
+}
+
+runTimer();
+update();
+
+});
+
+</script>
+
+</body>
+</html>
+
